@@ -100,10 +100,14 @@
             </div>
 
             <!-- Footer -->
-            <div class="text-center mt-6 text-xs text-gray-500">
+            <div class="text-center mt-6 text-xs text-gray-500 space-y-2">
                 <p>
                     Data sourced from
                     <a href="https://osv.dev" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">osv.dev</a>
+                </p>
+                <p>
+                    Created by 
+                    <a href="https://www.linkedin.com/in/shivamsaraswat/" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Shivam Saraswat</a>
                 </p>
             </div>
         </div>
@@ -138,7 +142,7 @@
                     ecosystem: ecosystem
                 }
             };
-
+            
             if (pkgVersion) {
                 body.version = pkgVersion;
             }
@@ -169,21 +173,21 @@
             if (osvData.vulns && osvData.vulns.length > 0) {
                 osvData.vulns.forEach(vuln => {
                     // Only check for actual malware - MAL- prefix indicates malicious packages
-                    const isMalware = vuln.id?.startsWith('MAL-') ||
+                    const isMalware = vuln.id?.startsWith('MAL-') || 
                                      vuln.aliases?.some(a => a.startsWith('MAL-'));
-
+                    
                     if (isMalware) {
                         analysis.malwareFound = true;
-
+                        
                         // Add OSV.dev as source
                         if (!analysis.sources.includes('OSV.dev (Google)')) {
                             analysis.sources.push('OSV.dev (Google)');
                         }
-
+                        
                         // Link to OSV.dev for the malware report
                         let malwareSources = [];
                         malwareSources.push({ name: 'OSV.dev', url: `https://osv.dev/vulnerability/${vuln.id}` });
-
+                        
                         analysis.malwareReports.push({
                             id: vuln.id,
                             summary: vuln.summary || 'No summary available',
@@ -310,7 +314,7 @@
                                             ` : ''}
                                             <div class="flex items-center gap-3 mt-2 flex-wrap">
                                                 ${report.sources.map(src => `
-                                                    <a href="${src.url}" target="_blank" rel="noopener noreferrer"
+                                                    <a href="${src.url}" target="_blank" rel="noopener noreferrer" 
                                                        class="inline-flex items-center gap-1 text-xs text-blue-600 hover:text-blue-700 hover:underline">
                                                         ${src.name}
                                                         <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -333,7 +337,7 @@
 
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
-
+            
             const packageName = document.getElementById('package').value.trim();
             const version = document.getElementById('version').value.trim();
             const ecosystemSelect = document.getElementById('ecosystem');
